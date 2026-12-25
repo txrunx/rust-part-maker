@@ -48,11 +48,6 @@ pub fn unsupported(texts: &[&str]) -> String {
     found
 }
 
-/// A checked "#rrggbb" as a PDF colour.
-pub fn rgb(color: &str) -> [f32; 3] {
-    [1, 3, 5].map(|i| f32::from(u8::from_str_radix(&color[i..i + 2], 16).unwrap_or(0)) / 255.0)
-}
-
 /// Breaks text into lines that fit, keeping its own line breaks.
 pub fn wrap(text: &str, room: f32, size: f32, bold: bool) -> Vec<String> {
     let mut lines = Vec::new();
